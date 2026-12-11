@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/lib/jquery-3.6.4.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</head>
+
+<body class="locked">
+
+  <div id="intro" class="intro">
+    <button type="button" class="intro-skip" id="introSkip">건너뛰기 ▶</button>
+    <div class="intro-talk"><span id="introText"></span></div>
+    <div class="intro-stage">
+      <div class="intro-walker"><img class="intro-char" data-src="guideImg" alt="안내 캐릭터"></div>
+      <button type="button" class="intro-door" id="introDoor" aria-label="문을 열고 들어가기">
+        <span class="door-light"></span>
+        <img class="door-leaf" data-src="doorImg" alt="문">
+      </button>
+    </div>
+    <p class="intro-hint">▲ 문을 클릭해 보세요</p>
+  </div>
+
+  <div id="app">
+    <div class="wrap">
+
+      <aside class="side">
+        <div class="hang">
+          <i class="string str-l"></i><i class="string str-r"></i>
+          <section class="side-card card mini-profile">
+            <div class="mini-photo"><img data-src="profileImg" alt="프로필 사진"></div>
+            <h2 data-bind="name"></h2>
+            <p class="mini-msg" data-bind="tagline"></p>
+            <ul class="mini-info">
+              <li><span data-bind="school"></span></li>
+              <li><a data-link="email" href="#"></a></li>
+            </ul>
+          </section>
+          <div class="links"><i class="string"></i><i class="string"></i></div>
+          <nav class="side-card card menu" aria-label="메뉴">
+            <h3 class="menu-title">Menu</h3>
+            <ul>
+              <li><a href="#about" data-nav="about">About Me</a></li>
+              <li><a href="#skills" data-nav="skills">Skills</a></li>
+              <li><a href="#portfolio" data-nav="portfolio">Portfolio</a></li>
+              <li><a href="#contact" data-nav="contact">Contact</a></li>
+            </ul>
+          </nav>
+        </div>
+      </aside>
+
+      <main class="main">
+
+        <header class="banner card">
+          <h1 class="banner-title"><span data-bind="enName"></span>'s Portfolio</h1>
+          <p class="banner-sub"><span id="typed"></span><i class="caret"></i></p>
+        </header>
+
+        <div class="page card">
+
+          <section id="about" class="sec reveal">
+            <h2 class="sec-title"><span>About Me</span></h2>
+            <p class="sec-sub">Getting to know me</p>
+            <div class="profile-card">
+              <h3 class="label-tag">Profile</h3>
+              <div class="profile-body">
+                <figure class="photo-frame"><img data-src="profileImg" alt="프로필 사진"></figure>
+                <div class="profile-info">
+                  <dl>
+                    <dt>이름</dt><dd data-bind="name"></dd>
+                    <dt>학교</dt><dd data-bind="school"></dd>
+                    <dt>전공</dt><dd data-bind="major"></dd>
+                    <dt>연구실</dt><dd data-bind="lab"></dd>
+                    <dt>Email</dt><dd><a data-link="email" href="#"></a></dd>
+                    <dt>GitHub</dt><dd><a data-link="github" href="#" target="_blank" rel="noopener"></a></dd>
+                  </dl>
+                  <p class="intro-text" data-bind="intro"></p>
+                </div>
+              </div>
+            </div>
+            <div id="skills" class="skills-box">
+              <h3 class="label-tag">Skills</h3>
+              <ul id="skillGrid" class="skill-grid"></ul>
+              <p class="note">※ 숙련도는 스스로 느끼는 정도예요</p>
+            </div>
+          </section>
+
+          <section id="portfolio" class="sec reveal">
+            <h2 class="sec-title"><span>Portfolio</span></h2>
+            <p class="sec-sub">화살표나 아래 목록으로 한 장씩 넘겨 보세요</p>
+            <div class="download">
+              <a id="pdfBtn" class="btn" href="#" target="_blank" rel="noopener">포트폴리오 PDF 다운로드</a>
+            </div>
+            <div class="pf" id="pf">
+              <div class="pf-stage">
+                <button class="arrow arrow-l" id="pfPrev" type="button" aria-label="이전 페이지"></button>
+                <button class="arrow arrow-r" id="pfNext" type="button" aria-label="다음 페이지"></button>
+                <div class="pf-viewer" id="pfViewer" title="클릭하면 크게 볼 수 있어요">
+                  <img id="pfImg" alt="포트폴리오 페이지">
+                  <p class="pf-status" id="pfStatus"></p>
+                </div>
+              </div>
+              <div class="pf-count"><span id="pfCur">1</span> / <span id="pfTotal">1</span></div>
+              <div class="pf-thumbs" id="pfThumbs"></div>
+            </div>
+          </section>
+
+          <section id="contact" class="sec reveal">
+            <h2 class="sec-title"><span>Contact</span></h2>
+            <p class="sec-sub">내용을 적고 보내면 메일 앱이 열려요</p>
+            <form id="contactForm" class="contact-form">
+              <label>이름
+                <input type="text" id="cName" placeholder="이름을 입력하세요" required>
+              </label>
+              <label>회신받을 이메일
+                <input type="email" id="cMail" placeholder="example@email.com" required>
+              </label>
+              <label>내용
+                <textarea id="cMsg" rows="6" placeholder="하고 싶은 말을 적어 주세요" required></textarea>
+              </label>
+              <input type="text" id="cHoney" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+              <button class="btn" type="submit" id="cBtn">메일 보내기</button>
+              <p id="formMsg" class="form-msg" role="status"></p>
+            </form>
+          </section>
+
+          <footer class="foot">© <span id="year"></span> <span data-bind="name"></span> · made with HTML, CSS &amp; JavaScript</footer>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="lightbox" class="lightbox">
+    <button class="lb-close" id="lbClose" type="button" aria-label="닫기">×</button>
+    <div class="lb-scroll"><img id="lbImg" alt=""></div>
+  </div>
+</body>
+</html>
